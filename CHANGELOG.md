@@ -77,6 +77,11 @@ All notable changes to LinRAR, newest first.
   (three digits) or `.tgz`/`.txz` in its name.
 - Folder rows in the file list were drawn with a default font rather than the
   theme's.
+- **Wayland sessions no longer fall back to X11 because of the Qt plugin's
+  name.** The launcher looked for `libqwayland-generic.so`, which Qt 6.12 does
+  not ship (it provides `libqwayland.so`), so it forced `xcb`; that stopped
+  LinRAR starting where the X11 libraries were missing, and broke dragging
+  files out to the desktop. It now accepts any `libqwayland*.so`.
 
 ## 2.5.0 - 2026-08-06
 

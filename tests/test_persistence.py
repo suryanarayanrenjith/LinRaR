@@ -208,6 +208,8 @@ check("WM_CLASS set the safe way", "RESOURCE_NAME" in install)
 check("the check runs the launcher, not the interpreter",
       '"$LAUNCHER" --version' in install and '"$LAUNCHER" --self-test' in install)
 check("and from a bare environment", "env -i HOME=" in install)
+check("the Wayland check matches any Qt plugin name",
+      "libqwayland*.so" in install)
 
 launcher = os.path.expanduser("~/.local/bin/linrar")
 if os.path.exists(launcher):
