@@ -853,7 +853,7 @@ export PYTHONPATH="${APP_DIR}\${PYTHONPATH:+:\$PYTHONPATH}"
 # Qt with nothing to talk to; fall back to X11 rather than refusing to start.
 if [ -z "\${QT_QPA_PLATFORM:-}" ] && [ "\${XDG_SESSION_TYPE:-}" = "wayland" ]; then
     plugins="\$("${RUNNER}" -c 'import PyQt6.QtCore as c, os; print(os.path.join(c.QLibraryInfo.path(c.QLibraryInfo.LibraryPath.PluginsPath), "platforms"))' 2>/dev/null || true)"
-    if [ -n "\$plugins" ] && [ ! -e "\$plugins/libqwayland-generic.so" ] \\
+    if [ -n "\$plugins" ] && ! compgen -G "\$plugins/libqwayland*.so" >/dev/null \\
        && [ -n "\${DISPLAY:-}" ]; then
         export QT_QPA_PLATFORM=xcb
     fi
